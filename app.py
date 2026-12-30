@@ -4,7 +4,7 @@ import numpy as np
 import streamlit as st
 from PIL import Image, ImageOps
 
-MODEL_PATH = Path(_file_).parent / "model.keras"
+MODEL_PATH = Path(__file__).parent / "model.keras"
 CLASS_NAMES=["T-shirt/top", "Trouser", "Pullover", "Dress", "Coat","Sandal", "Shirt", "Sneaker", "Bag","Ankle boot"]
 
 @st.cache_resource
@@ -33,5 +33,5 @@ if file:
 
     probs = load_model().predict(prepare(image,invert), verbose=0)[0]
     best = int(np.argmax(probs))
-    st.success(f"{CLASS_NAMES[best]} ({probs[best] :. 1%})")
+    st.success(f"{CLASS_NAMES[best]} ({probs[best]:.1%})")
     st.bar_chart(dict(zip(CLASS_NAMES, probs.tolist())), horizontal=True)
